@@ -46,6 +46,7 @@ VS Code 可以理解为：
 - **Shared Process / Utility Process**（视功能而定）：如搜索索引、语言服务代理、代理/隧道等后台能力。
 
 入口线索（Desktop Renderer）示例：
+
 - `src/vs/code/electron-browser/workbench/workbench.ts`
 - `src/vs/code/electron-browser/workbench/workbench.html`
 
@@ -55,6 +56,7 @@ VS Code 可以理解为：
 - 扩展宿主通常是 **Web Worker Extension Host** 或远端 Extension Host。
 
 入口线索（Web）示例：
+
 - `src/vs/workbench/browser/web.factory.ts`
 - `src/vs/code/browser/workbench/workbench.html`
 
@@ -74,11 +76,13 @@ VS Code 的大量模块不会直接 new 依赖对象，而是通过 Service 获�
 - **获取依赖**：构造函数参数上用 `@IxxxService` 注入。
 
 阅读入口：
+
 - 平台级 `ILayoutService`：`src/vs/platform/layout/browser/layoutService.ts`
 - Workbench 级 `IWorkbenchLayoutService`：`src/vs/workbench/services/layout/browser/layoutService.ts`
 - Workbench 启动时把自己注册为布局服务：`src/vs/workbench/browser/workbench.ts`（`serviceCollection.set(IWorkbenchLayoutService, this)`）
 
 好处：
+
 - **可替换**（Web vs Desktop 的 service 实现不同）
 - **可测试**（测试里可以注入 TestService）
 - **低耦合**（调用方只依赖接口）
@@ -122,10 +126,12 @@ VS Code 倾向于“注册/贡献”，而不是把所有功能堆在一个超�
 - **Workbench Contributions**：在 Workbench 生命周期某个阶段启动的功能模块。
 
 入口线索：
+
 - Workbench 启动时启动贡献：`src/vs/workbench/browser/workbench.ts`（`WorkbenchExtensions.Workbench` Registry 启动）
 - Layout 相关动作（如切换侧边栏/状态栏显示）：`src/vs/workbench/browser/actions/layoutActions.ts`
 
 好处：
+
 - **可扩展**：内置功能与扩展功能都能用类似方式接入
 - **解耦**：功能模块互相之间只通过服务/事件/命令协作
 
@@ -144,6 +150,7 @@ VS Code 倾向于“注册/贡献”，而不是把所有功能堆在一个超�
 - Workbench API 与扩展宿主相关代码：`src/vs/workbench/api/`、`src/vs/workbench/services/extensions/`（具体文件按功能继续追）
 
 扩展隔离带来的收益：
+
 - 扩展崩溃/阻塞不至于拖垮 UI
 - 更容易做权限控制与安全审计
 
